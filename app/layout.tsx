@@ -4,7 +4,7 @@ import { AppProvider } from "@/lib/auth/context";
 import { ToastContainer } from "@/components/shared/toast-container";
 
 export const metadata: Metadata = {
-  title: "Contacts Manager — US Community CRM",
+  title: "Contacts Manager US Community CRM",
   description:
     "Role-based community contacts management application with hierarchical access control.",
 };
