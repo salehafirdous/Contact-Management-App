@@ -131,9 +131,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const SidebarContent = (
-    <div className="flex h-full flex-col bg-white border-r border-slate-200">
-      <div className="flex h-14 items-center gap-2.5 border-b border-slate-200 px-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-900 text-white">
+    <div className="flex h-full flex-col bg-gradient-to-b from-white via-[#fafcff] to-[#f3f6fc] border-r border-slate-200/90 shadow-[2px_0_12px_-4px_rgba(15,23,42,0.06)]">
+      <div className="flex h-14 items-center gap-2.5 border-b border-slate-200/80 px-4">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg skeuo-btn-primary">
           <Building2 className="h-4 w-4" />
         </div>
         <div className="min-w-0">
@@ -157,10 +157,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
-                "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-all",
                 active
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  ? "skeuo-btn-primary"
+                  : "text-slate-600 hover:bg-white/90 hover:text-indigo-700 hover:shadow-xs"
               )}
             >
               <Icon
@@ -175,9 +175,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-3">
-        <div className="rounded-md bg-slate-50 border border-slate-200/80 p-2.5">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+      <div className="border-t border-slate-200/80 p-3">
+        <div className="rounded-lg skeuo-inset p-2.5">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-indigo-600">
             Active Scope
           </p>
           <p className="mt-1 text-xs font-medium text-slate-800 leading-snug">
@@ -187,7 +187,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+          className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg skeuo-btn-secondary px-3 py-1.5 text-xs font-medium"
         >
           <LogOut className="h-3.5 w-3.5 text-slate-500" />
           Sign Out
@@ -197,7 +197,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC]">
+    <div className="min-h-screen flex bg-transparent">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-60">
         {SidebarContent}
@@ -227,7 +227,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 skeuo-glass-header px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -262,7 +262,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   onChange={(e) => setGlobalSearch(e.target.value)}
                   placeholder="Search contacts..."
                   aria-label="Global contact search"
-                  className="w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg skeuo-input pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
                 />
               </form>
             )}
@@ -275,7 +275,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setNotifOpen((o) => !o)}
                 aria-label="Notifications"
-                className="relative rounded-md border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-50"
+                className="relative rounded-lg skeuo-btn-secondary p-1.5 text-slate-600"
               >
                 <Bell className="h-4 w-4" />
                 {recentNotifications.length > 0 && (
@@ -329,7 +329,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* User Profile Pill */}
             <div className="hidden sm:flex items-center gap-2.5 border-l border-slate-200 pl-3">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full skeuo-btn-primary text-xs font-semibold">
                 {currentUser.name
                   .split(" ")
                   .map((n) => n[0])

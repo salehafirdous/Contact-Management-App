@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className="min-h-full bg-[#F8FAFC] text-slate-900 antialiased">
+      <body className="min-h-full bg-[#F4F6FB] text-slate-900 antialiased">
         <AppProvider>
           {children}
           <ToastContainer />

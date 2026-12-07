@@ -43,7 +43,7 @@ export function DemoAccountSwitcher({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50/90 px-2.5 py-1 text-xs font-medium text-amber-800 hover:bg-amber-100/80 transition-colors"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/90 bg-gradient-to-b from-amber-50 to-amber-100/80 px-2.5 py-1 text-xs font-medium text-amber-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(180,83,9,0.12)] hover:from-amber-100 hover:to-amber-100 transition-all"
         title="Switch demo role for presentation"
       >
         <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />

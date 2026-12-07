@@ -175,7 +175,7 @@ export function UserFormModal({
       aria-modal="true"
       aria-labelledby="user-modal-title"
     >
-      <div className="w-full max-w-lg rounded-lg border border-slate-200 bg-white shadow-xl my-8">
+      <div className="w-full max-w-lg rounded-xl skeuo-card my-8 overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div>
             <h2
@@ -350,8 +350,8 @@ export function UserFormModal({
                         onClick={() => toggleZip(zip)}
                         className={`rounded border px-2 py-1 text-xs font-mono transition-colors ${
                           selected
-                            ? "border-slate-900 bg-slate-900 text-white"
-                            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                            ? "skeuo-btn-primary"
+                            : "skeuo-btn-secondary"
                         }`}
                       >
                         {zip}
@@ -374,7 +374,7 @@ export function UserFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg skeuo-btn-primary px-4 py-2 text-xs font-medium disabled:opacity-50"
             >
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {editingUser ? "Save Changes" : "Create User"}

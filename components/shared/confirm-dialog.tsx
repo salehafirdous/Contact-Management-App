@@ -39,7 +39,7 @@ export function ConfirmDialog({
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white shadow-lg">
+      <div className="w-full max-w-md rounded-xl skeuo-card overflow-hidden">
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-50 text-amber-600">

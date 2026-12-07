@@ -29,7 +29,7 @@ export default function SettingsPage() {
       <div className="max-w-2xl space-y-6">
         <form
           onSubmit={handleSave}
-          className="rounded-lg border border-slate-200 bg-white p-6 space-y-5"
+          className="rounded-xl skeuo-card p-6 space-y-5"
         >
           <div>
             <h2 className="text-sm font-semibold text-slate-900">
@@ -108,7 +108,7 @@ export default function SettingsPage() {
           <div className="border-t border-slate-100 pt-4 flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg skeuo-btn-primary px-4 py-2 text-xs font-medium"
             >
               <Save className="h-3.5 w-3.5" />
               Save Preferences
@@ -117,7 +117,7 @@ export default function SettingsPage() {
         </form>
 
         {permissions.canResetDemoData && (
-          <div className="rounded-lg border border-amber-200 bg-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="rounded-xl skeuo-card border-amber-200 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h3 className="text-sm font-semibold text-slate-900">
                 Reset Demo Data

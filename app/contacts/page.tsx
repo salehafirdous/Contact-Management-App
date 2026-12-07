@@ -177,7 +177,7 @@ export default function ContactsPage() {
             <button
               type="button"
               onClick={handleOpenCreate}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-slate-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg skeuo-btn-primary px-3.5 py-2 text-xs font-medium"
             >
               <Plus className="h-4 w-4" />
               Add Contact
@@ -186,7 +186,7 @@ export default function ContactsPage() {
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="rounded-lg border border-slate-200 bg-white p-3.5">
+        <div className="rounded-xl skeuo-card p-3.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
             <div className="lg:col-span-2 relative">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -198,7 +198,7 @@ export default function ContactsPage() {
                   setPage(1);
                 }}
                 placeholder="Search name, phone, or email..."
-                className="w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-lg skeuo-input pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
               />
             </div>
 
@@ -318,7 +318,7 @@ export default function ContactsPage() {
             }
           />
         ) : (
-          <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
+          <div className="rounded-xl skeuo-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>

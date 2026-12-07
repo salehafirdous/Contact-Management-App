@@ -160,7 +160,7 @@ export function ContactFormModal({
       aria-modal="true"
       aria-labelledby="contact-modal-title"
     >
-      <div className="w-full max-w-lg rounded-lg border border-slate-200 bg-white shadow-xl my-8">
+      <div className="w-full max-w-lg rounded-xl skeuo-card my-8 overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
           <div>
             <h2
@@ -374,7 +374,7 @@ export function ContactFormModal({
                     !confirmDuplicate
                 )
               }
-              className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg skeuo-btn-primary px-4 py-2 text-xs font-medium disabled:opacity-50"
             >
               {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {editingContact ? "Save Changes" : "Create Contact"}

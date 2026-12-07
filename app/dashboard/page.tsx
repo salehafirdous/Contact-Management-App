@@ -221,9 +221,9 @@ export default function DashboardPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Scope Summary Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl skeuo-surface px-4 py-3.5">
           <div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-indigo-600 font-medium">
               Viewing statistics within your assigned scope
             </p>
             <p className="text-sm font-semibold text-slate-900 mt-0.5">
@@ -235,7 +235,7 @@ export default function DashboardPage() {
             {permissions.canManageUsers && (
               <Link
                 href="/users"
-                className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg skeuo-btn-secondary px-3 py-1.5 text-xs font-medium"
               >
                 Manage Users ({accessibleUsers.length})
               </Link>
@@ -243,7 +243,7 @@ export default function DashboardPage() {
             {permissions.canViewContacts && (
               <Link
                 href="/contacts"
-                className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                className="rounded-lg skeuo-btn-primary px-3 py-1.5 text-xs font-medium"
               >
                 Open Contacts
               </Link>
@@ -257,19 +257,22 @@ export default function DashboardPage() {
             label="Active Contacts"
             value={stats.totalActive}
             sublabel={`Within ${currentUser?.genderGroup} Group scope`}
-            icon={<Contact2 className="h-4 w-4 text-blue-600" />}
+            icon={<Contact2 className="h-4 w-4 text-indigo-600" />}
+            iconBg="bg-indigo-50 border-indigo-100"
           />
           <MetricCard
             label="Added This Month"
             value={stats.addedThisMonth}
             sublabel="New records in current month"
             icon={<UserPlus className="h-4 w-4 text-emerald-600" />}
+            iconBg="bg-emerald-50 border-emerald-100"
           />
           <MetricCard
             label="Inactive Contacts"
             value={stats.totalInactive}
             sublabel="Deactivated records"
-            icon={<UserX className="h-4 w-4 text-slate-500" />}
+            icon={<UserX className="h-4 w-4 text-amber-600" />}
+            iconBg="bg-amber-50 border-amber-100"
           />
           <MetricCard
             label={
@@ -287,13 +290,14 @@ export default function DashboardPage() {
                 ? `Across ${stats.cityCount} cities`
                 : `In ${currentUser ? getUserLocationLabel(currentUser) : ""}`
             }
-            icon={<MapPin className="h-4 w-4 text-indigo-600" />}
+            icon={<MapPin className="h-4 w-4 text-sky-600" />}
+            iconBg="bg-sky-50 border-sky-100"
           />
         </div>
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="rounded-xl skeuo-card p-5">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">
@@ -325,7 +329,7 @@ export default function DashboardPage() {
                     <Tooltip />
                     <Bar
                       dataKey="contacts"
-                      fill="#1d4ed8"
+                      fill="#4f46e5"
                       radius={[4, 4, 0, 0]}
                     />
                   </BarChart>
@@ -334,7 +338,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="rounded-xl skeuo-card p-5">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">
@@ -366,7 +370,7 @@ export default function DashboardPage() {
                     <Tooltip />
                     <Bar
                       dataKey="contacts"
-                      fill="#0f172a"
+                      fill="#0d9488"
                       radius={[4, 4, 0, 0]}
                     />
                   </BarChart>
@@ -378,7 +382,7 @@ export default function DashboardPage() {
 
         {/* Recently Added Contacts & Recent Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 rounded-lg border border-slate-200 bg-white overflow-hidden">
+          <div className="lg:col-span-7 rounded-xl skeuo-card overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
               <h2 className="text-sm font-semibold text-slate-900">
                 Recently Added Contacts
@@ -437,7 +441,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-lg border border-slate-200 bg-white overflow-hidden">
+          <div className="lg:col-span-5 rounded-xl skeuo-card overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
               <h2 className="text-sm font-semibold text-slate-900">
                 Recent Activity
@@ -481,17 +485,21 @@ function MetricCard({
   value,
   sublabel,
   icon,
+  iconBg = "bg-slate-50 border-slate-100",
 }: {
   label: string;
   value: number;
   sublabel: string;
   icon: React.ReactNode;
+  iconBg?: string;
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div className="rounded-xl skeuo-card-interactive p-4">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-slate-500">{label}</span>
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-slate-50 border border-slate-100">
+        <div
+          className={`flex h-7 w-7 items-center justify-center rounded-lg border skeuo-icon-well ${iconBg}`}
+        >
           {icon}
         </div>
       </div>
